@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+.p-float-label,
+.p-password,
+.p-icon-field,
+.p-password-input {
+    width: 100% !important;
+}
