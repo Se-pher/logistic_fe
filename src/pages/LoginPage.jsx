@@ -4,17 +4,17 @@ import { Password } from 'primereact/password';
 import { Button } from 'primereact/button';
 import { FloatLabel } from 'primereact/floatlabel';
 import authApi from '../api/authApi';
-
+import { useNavigate } from 'react-router-dom';
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-
+    const navigate = useNavigate();
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
             const response = await authApi.login({ email, password });
             localStorage.setItem('token', response.data.token);
-            alert('Login successful!');
+            navigate('/home');
         } catch (error) {
             alert('Login failed: ' + error.response.data.message);
         }
